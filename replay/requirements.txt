@@ -1,4 +1,0 @@
-# Python 3.11 or newer. The final dependency is only needed for interval verification.
-numpy>=1.26
-scipy>=1.11
-python-flint==0.9.0

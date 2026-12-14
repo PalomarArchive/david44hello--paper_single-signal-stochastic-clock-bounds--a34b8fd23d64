@@ -1,0 +1,141 @@
+version: v0.4
+project:
+  name: Sharp thermodynamic cost of an ordinary spectral peak in a finite Markov chain
+  description: >-
+    Lean proves the finite-chain bound of Theorem 1 and fixed-variance
+    sharpness of Corollary 4.1. For a finite irreducible stationary
+    jump chain with even state variables, symmetric rate support and
+    one real readout in [−1,1], the centered autocovariance is integrable.
+    Its ordinary two-sided spectrum S at any angular frequency ω > 0
+    satisfies ω S/2 ≤ (4/π²) σ/ω + C₀, where σ is the entropy production
+    rate and C₀ is the maximum of 2(1+2u/π) cos u for 0 ≤ u ≤ π/2,
+    with 2.316921 < C₀ < 2.316922. At every fixed variance in (0,1]
+    the ratio σ/(ω² S) can approach π²/8 with arbitrarily large S.
+    Optimality of the intercept, general processes, physical
+    interpretations and numerical replay are outside the comparison.
+  authors: [Dave Goel]
+  license: Apache-2.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math.PR, cond-mat.stat-mech]
+  msc2020: [60J27, 60G12, 82C31]
+sources:
+- title: One Real Signal Reveals the Sharp Thermodynamic Cost of Stochastic Clocks
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25165965
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25165965
+  relationship: formalizes
+  note: >-
+    Public v1.04 TeX, lines 162–198 and 491–505. The comparison
+    uses the ordinary cosine integral in both the bound and
+    the fixed-variance examples.
+- title: Cost and Precision of Brownian Clocks
+  authors: [Andre C. Barato, Udo Seifert]
+  id: 10.1103/PhysRevX.6.041053
+  type: paper
+  location: https://doi.org/10.1103/PhysRevX.6.041053
+  relationship: background
+  note: Earlier formulation of thermodynamic precision costs for clocks.
+- title: Universal minimal cost of coherent biochemical oscillations
+  authors: [Lukas Oberreiter, Udo Seifert, Andre C. Barato]
+  id: 10.1103/PhysRevE.106.014106
+  type: paper
+  location: https://doi.org/10.1103/PhysRevE.106.014106
+  relationship: background
+  note: Background on the question of cost versus coherence of oscillations.
+- title: Thermodynamic constraints on the power spectral density in and out of equilibrium
+  authors: [Andreas Dechant]
+  id: 10.48550/arXiv.2306.00417
+  type: paper
+  location: https://arxiv.org/abs/2306.00417
+  relationship: background
+  note: Earlier spectral estimates involving a short-time diffusivity term.
+related_formalizations:
+- id: lean/ClockBounds/Defs/Core.lean
+  relationship: adapts
+  note: The finite chain, rates, variance, semigroup, covariance, irreducibility and objective defining C₀.
+- id: lean/ClockBounds/Foundations/MarkovBasic.lean
+  relationship: adapts
+  note: >-
+    The finite resolvent and Abel limit calculations. The comparison
+    adds a path estimate, exponential decay, integrability and the
+    identification of the ordinary cosine integral.
+- id: lean/ClockBounds/PSD/ConstantC0.lean
+  relationship: adapts
+  note: Maximization and certified bounds for the additive constant.
+- id: lean/ClockBounds/PSD/PolarField.lean
+  relationship: adapts
+  note: Pointwise estimates and the integrated edge inequality.
+- id: lean/ClockBounds/PSD/Theorem1.lean
+  relationship: adapts
+  note: Summation of the polar inequalities for the resolvent estimate.
+- id: lean/ClockBounds/Frontier/RingsAndFrontier.lean
+  relationship: adapts
+  note: >-
+    Biased cycles and reversible attachment of a silent state for
+    exact prescribed variance. The comparison also derives the lower
+    estimate needed for a two-sided error in the cost ratio.
+status:
+  completeness: partial
+  scope: >-
+    ClockPeak.sharp_cost is the sole comparison. The finite chain
+    structure contains just the stationary law, rates and their defining
+    properties. No resolvent, decay estimate, integrability, spectral
+    bound or saturating family is assumed. RegistrySolution imports
+    only Mathlib. RegistryChallenge has one comparison placeholder.
+    The proof and the 19 supporting declarations have no open proofs
+    or custom axioms. The supporting extension to finite time windows
+    for general processes assumes bounds for the approximants.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    tool_setup: >-
+      Under the author's direction Google Gemini developed the
+      supporting library. OpenAI Codex adapted the finite proofs,
+      proved ordinary integrability and two-sided sharpness and
+      assembled the comparison. Separate OpenAI Codex and Google
+      Gemini sessions reviewed the statement and mathematical scope.
+      No human review is claimed.
+fidelity:
+  divergences: >-
+    Irreducibility is positive-rate path connectivity. Opposite rates
+    need not agree. The upper bound includes constant readouts. The
+    proof derives ordinary integrability before identifying the spectrum
+    by the Abel limit. Sharpness uses an arbitrary threshold and strict
+    two-sided tolerance at exact fixed variance. The comparison gives
+    attainment and an enclosure for C₀, omitting the extra digits, radical
+    estimate, uniqueness and tangent equation. It leaves the optimal
+    additive intercept open. The Borel extension, short-window witnesses,
+    physical models and numerical archives are separate.
+review:
+  status: agent-reviewed
+  reviewers:
+  - OpenAI Codex
+  - Google Gemini
+  notes: >-
+    Independent sessions checked the stationary chain conditions,
+    ordered-pair normalization, ordinary spectrum, constant and
+    fixed-variance quantifiers against Theorem 1 and Corollary 4.1.
+alignment:
+  namespace: ClockPeak
+  statements:
+  - source: >-
+      For every ω > 0, C₀ = max_{0 ≤ u ≤ π/2} 2(1+2u/π) cos u exists
+      and satisfies 2.316921 < C₀ < 2.316922. Take a finite irreducible
+      continuous-time chain with positive stationary probabilities,
+      nonnegative rates with zero diagonal and symmetric support, all
+      state variables even under time reversal, and a real readout
+      |f| ≤ 1. Write σ for the sum of current times log flow ratio
+      over unordered edges. Its centered readout covariance C is
+      integrable on (0,∞), S = 2 ∫₀^∞ C(t) cos(ωt) dt ≥ 0,
+      ω S/2 ≤ (4/π²) σ/ω + C₀ and σ ≥ (π²/8) ω² (S − 2C₀/ω).
+      For every 0 < V ≤ 1, ε > 0 and real B, some such finite
+      irreducible chain and readout have variance exactly V, S > 0,
+      S > B and |σ/(ω² S) − π²/8| < ε.
+    lean: ClockPeak.sharp_cost
+    module: RegistryChallenge
+    status: proved
